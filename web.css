@@ -145,6 +145,7 @@ button{font:inherit;cursor:pointer}.lic{border:1px solid var(--line);border-radi
 .tiendas{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
 .btn.steam{background:#1b2838;color:#fff;border:1px solid #66c0f4}.btn.steam:hover{background:#2a475e}
 .btn.play{background:#01875f;color:#fff}.btn.play:hover{filter:brightness(1.1)}
+.gplay{display:inline-flex;flex-direction:column;align-items:center;gap:0}.gplay img{display:block;height:64px;width:auto;margin:-8px 0}.gplay small{color:var(--dim,#999);font-size:.8em}
 .storyteaser{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;color:var(--text)}
 .storyteaser:hover{text-decoration:none;border-color:var(--gold)}
 .storyteaser img{display:block;width:100%;height:100%;aspect-ratio:16/9;object-fit:cover}
