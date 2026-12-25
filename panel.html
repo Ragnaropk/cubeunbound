@@ -33,13 +33,14 @@ function resumen(){call("GET","/admin/resumen").then(function(d){if(!d.ok){$("pr
    return '<div><h3>Cobrado</h3><p class="price">≈ '+(usd/100).toFixed(0)+' USD</p><p>'+lines.join("<br>")+'<br>por Stripe, ya con impuestos</p></div>'})():
  '<div><h3>Cobrado</h3><p class="price">'+(v/100).toFixed(2)+'</p><p>por Stripe (mezcla monedas: redespliega la tienda)</p></div>')+
  '<div><h3>PCs activados</h3><p class="price">'+d.activaciones+'</p><p>'+d.descargas+' descargas · '+d.revocadas+' revocadas</p></div>'+
- '<div><h3>Servidor</h3><p>'+["windows","android","linux"].map(function(k){var a=(d.archivos||{})[k];return k+": "+(a?esc(a.nombre)+(a.partes>1?" ("+a.partes+" trozos)":""):"ninguno")}).join("<br>")+'</p><p>Firma: '+(d.firma?"lista":"FALTA LICENCIA_PRIVADA")+' · Stripe: '+(d.stripe?"listo":"sin configurar")+'</p></div>';buscar()})}
+ '<div><h3>Servidor</h3><p>'+["windows","android","linux"].map(function(k){var a=(d.archivos||{})[k];return k+": "+(a?esc(a.nombre)+(a.partes>1?" ("+a.partes+" trozos)":""):"ninguno")}).join("<br>")+'</p><p>Firma: '+(d.firma?"lista":"FALTA LICENCIA_PRIVADA")+' · Correo: '+(d.correo?"listo"+(d.correo_ultimo?" (último: "+d.correo_ultimo.codigo+")":""):"sin configurar")+' · Stripe: '+(d.stripe?"listo":"sin configurar")+'</p></div>';buscar()})}
 function buscar(){call("GET","/admin/licencias?q="+encodeURIComponent($("q").value)).then(function(d){if(!d.ok)return;
  $("lista").innerHTML=d.licencias.map(function(l){return '<div class="lic'+(l.revocada?" off":"")+'"><b><code>'+esc(l.clave)+'</code></b> · '+esc(l.nombre)+' · '+esc(l.email)+' · '+esc(l.edicion)+
  ' · '+esc(l.origen)+(l.importe?' · '+(l.importe/100).toFixed(2)+' '+esc(l.moneda):'')+(l.creditos?' · créditos: <b>'+esc(l.creditos)+'</b>':'')+'<br><span class="dim small">'+fecha(l.creada)+(l.nota?' · '+esc(l.nota):'')+' · '+l.descargas+' descargas · PCs '+l.equipos.length+'/'+l.pcs+'</span>'+
  l.equipos.map(function(q){return '<div class="small">PC <code>'+esc(q.equipo.slice(0,8))+'</code> '+esc(q.version)+' · '+fecha(q.primera)+' <button data-lib="'+esc(l.clave)+'" data-eq="'+esc(q.equipo)+'">Liberar</button></div>'}).join("")+
- '<div><button data-rev="'+esc(l.clave)+'" data-on="'+(l.revocada?0:1)+'">'+(l.revocada?"Reactivar":"Revocar (devolución)")+'</button></div></div>'}).join("")||"<p>Nada.</p>"})}
+ '<div><button data-rev="'+esc(l.clave)+'" data-on="'+(l.revocada?0:1)+'">'+(l.revocada?"Reactivar":"Revocar (devolución)")+'</button>'+(l.email&&!l.revocada?' <button data-mail="'+esc(l.clave)+'">Enviarle su clave por correo</button>':'')+'</div></div>'}).join("")||"<p>Nada.</p>"})}
 document.addEventListener("click",function(ev){var b=ev.target;
+ if(b.dataset.mail&&confirm("¿Mandarle su clave a su correo?"))call("POST","/admin/enviar",{clave:b.dataset.mail}).then(function(d){b.textContent=d&&d.ok?"Enviado ✓":"No se pudo enviar"});
  if(b.dataset.lib&&confirm("¿Liberar ese PC?"))call("POST","/admin/liberar",{clave:b.dataset.lib,equipo:b.dataset.eq}).then(resumen);
  if(b.dataset.rev&&confirm(b.dataset.on==="1"?"¿Revocar esta clave? Dejará de activarse y de descargar.":"¿Reactivar esta clave?"))call("POST","/admin/revocar",{clave:b.dataset.rev,revocada:b.dataset.on==="1"}).then(resumen)});
 $("entrar").onclick=function(){T=$("tok").value.trim();try{localStorage.setItem("cu_admin",T)}catch(x){}resumen()};
