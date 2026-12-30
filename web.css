@@ -184,3 +184,8 @@ button{font:inherit;cursor:pointer}.lic{border:1px solid var(--line);border-radi
 .comu-top{margin-top:22px}
 @media (max-width:700px){.top{position:static}.top .wrap{gap:6px}.top nav{width:100%;gap:2px}.top nav a{padding:4px 9px;font-size:.88rem}.comu-top a{grid-template-columns:1.4em 1fr auto;gap:0 10px}.comu-top a::before{grid-row:span 2}.comu-top a b{grid-column:2}.comu-top a span{grid-column:2;grid-row:2;font-size:.85rem}.comu-top a em{grid-column:3;grid-row:1/span 2}.comu-grid{grid-template-columns:1fr 1fr}}
 .pillars.tres{grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+
+/* 27-dic: «Pagar con PayPal» bajo el botón de tarjeta */
+.pp-buy{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.pp-buy input[name=creditos]{font:inherit;font-size:.9rem;padding:9px 11px;border-radius:8px;border:1px solid rgba(255,255,255,.18);background:rgba(0,0,0,.25);color:inherit}
+.pp-buy .btn{cursor:pointer;font:inherit;font-weight:700}
